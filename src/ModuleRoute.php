@@ -196,8 +196,8 @@ class ModuleRoute implements RouteInterface {
         $this->action = $action;
         $context['action'] = $action;
         Route::refreshDefaultView($context, true);
-        if (method_exists($instance, 'init')) {
-            $instance->init($context);
+        if (method_exists($instance, 'initialize')) {
+            $instance->initialize($context);
         }
         if (method_exists($instance, 'invokeMethod')) {
             return call_user_func(array($instance, 'invokeMethod'), $context, $action, $vars);

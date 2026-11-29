@@ -15,7 +15,7 @@ use Zodream\Infrastructure\Contracts\HttpContext;
 
 abstract class Action {
 
-    public function init() { }
+    public function initialize() { }
 
     public function prepare(HttpContext $context, string $action) {  }
 

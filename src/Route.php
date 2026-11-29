@@ -257,8 +257,8 @@ class Route implements RouteInterface {
         $baseAction = Str::lastReplace($action, config('app.action'));
         $context['action'] = $baseAction;
         static::refreshDefaultView($context);
-        if (method_exists($instance, 'init')) {
-            $instance->init($context);
+        if (method_exists($instance, 'initialize')) {
+            $instance->initialize($context);
         }
         if (method_exists($instance, 'prepare')) {
             $instance->prepare($context, $baseAction);
@@ -295,7 +295,7 @@ class Route implements RouteInterface {
      * @return string
      * @throws Exception
      */
-    protected static function getViewFolder($module, $controller, bool $usePrefix = false): string {
+    protected static function getViewFolder(object|null $module, object $controller, bool $usePrefix = false): string {
         $cls = get_class($controller);
         $prefix = config('app.controller');
         $end = strlen($cls);
