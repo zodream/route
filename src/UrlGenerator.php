@@ -38,6 +38,7 @@ class UrlGenerator implements UrlGeneratorInterface {
      */
     protected array $encoders = [];
     protected MiddlewareProcessor $processor;
+    private bool $booted = false;
 
     public function __construct(HttpContext $context) {
         $this->processor = new MiddlewareProcessor($context);
@@ -45,6 +46,13 @@ class UrlGenerator implements UrlGeneratorInterface {
         $this->routeQueryKey = (string)config('route.route_key', '');
         $this->sync();
         $this->loadMiddleware();
+        $this->initialize();
+    }
+
+    protected function initialize() {
+        // 默认路径也需要解码
+        $this->uri = $this->decode($this->request->url());
+        $this->booted = true;
     }
 
     public function sync() {
@@ -64,9 +72,12 @@ class UrlGenerator implements UrlGeneratorInterface {
         return $this->modulePath;
     }
 
-    public function setRequest(Input $request): void {
+    private function setRequest(Input $request): void {
         $this->request = $request;
-        $this->uri = new Uri($request->url());
+        if (!$this->booted) {
+            return;
+        }
+        $this->initialize();
     }
 
     public function full(): string {
@@ -127,7 +138,7 @@ class UrlGenerator implements UrlGeneratorInterface {
     }
 
     public function decode(string $url = ''): Uri {
-        $uri = clone $this->uri;
+        $uri = empty($this->uri) ? new Uri() : clone $this->uri;
         if (!empty($url)) {
             $uri->setData([])
                 ->setFragment('')->decode($url);
