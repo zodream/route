@@ -50,7 +50,7 @@ class UrlGenerator implements UrlGeneratorInterface {
     public function sync() {
         $this->setRequest($this->container->make('request'));
         $this->modulePrefix = Str::unStudly($this->container->make('app.module') ?: 'home');
-        $this->setModulePath($this->container->make('module_path') ?: '');
+        $this->setModulePath($this->container->has(ModuleRoute::MODULE_PATH) ? $this->container[ModuleRoute::MODULE_PATH] : '');
     }
 
     /**
