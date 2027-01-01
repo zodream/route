@@ -8,8 +8,16 @@ use Zodream\Helpers\Str;
 use Zodream\Infrastructure\Contracts\Container;
 use Zodream\Infrastructure\Support\BoundMethod as BaseBound;
 
-class BoundMethod extends BaseBound {
+final class BoundMethod extends BaseBound {
 
+    protected static function getMethodDependencies(array $dependencies, Container $container, array $parameters): array 
+    {
+        $items = [];
+        foreach ($dependencies as $dependency) {
+            $items[] = static::getParameterFromSource($dependency, $container, $parameters);
+        }
+        return $items;
+    }
     protected static function getParameterFromSource(ReflectionParameter $dependency, Container $container, array &$parameters)
     {
         $name = $dependency->getName();
